@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusAI - Free Unlimited Chatbot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'bounce-slow': 'bounce 1s infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-25%); }
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50">
+  <div id="app" class="flex h-screen">
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+    
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col h-full">
+      <div class="p-4 border-b border-slate-200">
+        <button onclick="clearChat()" class="w-full px-4 py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl font-medium hover:from-violet-600 hover:to-purple-700 transition-all shadow-lg shadow-violet-500/25 flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          New Chat
+        </button>
+      </div>
+      
+      <div class="flex-1 overflow-y-auto p-4 scrollbar-thin">
+        <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Features</h3>
+        <div class="space-y-2">
+          <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+            <span class="text-lg">⚡</span>
+            <div>
+              <p class="text-sm font-medium text-slate-700">Unlimited Messages</p>
+              <p class="text-xs text-slate-500">No daily limits</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+            <span class="text-lg">📁</span>
+            <div>
+              <p class="text-sm font-medium text-slate-700">File Analysis</p>
+              <p class="text-xs text-slate-500">Upload any file type</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+            <span class="text-lg">🔒</span>
+            <div>
+              <p class="text-sm font-medium text-slate-700">Private & Secure</p>
+              <p class="text-xs text-slate-500">Your data stays local</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+            <span class="text-lg">🚀</span>
+            <div>
+              <p class="text-sm font-medium text-slate-700">Fast Responses</p>
+              <p class="text-xs text-slate-500">Instant AI replies</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="p-4 border-t border-slate-200">
+        <div class="bg-gradient-to-br from-violet-50 to-purple-50 rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-purple-600 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <span class="font-semibold text-slate-800">NexusAI</span>
+          </div>
+          <p class="text-xs text-slate-600">Free & unlimited AI chatbot with file analysis capabilities.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Header -->
+      <header class="bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="p-2 hover:bg-slate-100 rounded-lg transition-colors lg:hidden">
+            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-purple-600 rounded-lg flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <h1 class="text-lg font-semibold text-slate-800">NexusAI</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-medium rounded-full">Unlimited</span>
+          <span class="px-3 py-1 bg-violet-100 text-violet-700 text-xs font-medium rounded-full">Free</span>
+        </div>
+      </header>
+
+      <!-- Chat Messages -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto px-4 py-6 space-y-4 scrollbar-thin">
+        <!-- Messages will be inserted here -->
+      </div>
+
+      <!-- Typing Indicator -->
+      <div id="typing-indicator" class="hidden px-4 pb-4">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-md px-4 py-3 shadow-sm">
+            <div class="flex gap-1">
+              <span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0ms;"></span>
+              <span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 150ms;"></span>
+              <span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 300ms;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="border-t border-slate-200 bg-white p-4">
+        <div id="file-preview" class="mb-3 flex flex-wrap gap-2"></div>
+        
+        <form onsubmit="handleSubmit(event)" class="flex gap-3 items-end">
+          <div class="flex-1 relative">
+            <textarea 
+              id="message-input"
+              placeholder="Type your message..."
+              class="w-full resize-none bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition-all text-slate-800 placeholder-slate-400"
+              rows="1"
+              style="min-height: 48px; max-height: 200px;"
+              onkeydown="handleKeyDown(event)"
+            ></textarea>
+            <label class="absolute right-2 bottom-2 p-2 hover:bg-slate-200 rounded-lg cursor-pointer transition-colors">
+              <input type="file" id="file-input" multiple onchange="handleFileSelect(event)" class="hidden" accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg,.gif,.csv,.xlsx,.xls"/>
+              <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+              </svg>
+            </label>
+          </div>
+          <button type="submit" id="send-btn" disabled class="px-5 py-3 bg-gradient-to-r from-violet-500 to-purple-600 text-white rounded-xl font-medium hover:from-violet-600 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg shadow-violet-500/25 flex items-center gap-2">
+            <span>Send</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+          </button>
+        </form>
+        <p class="text-xs text-slate-400 mt-3 text-center">NexusAI is free and unlimited. Upload files for analysis or ask anything!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let messages = [];
+    let selectedFiles = [];
+    let messageIdCounter = 0;
+
+    // Initialize with welcome message
+    function init() {
+      messages = [{
+        id: messageIdCounter++,
+        role: 'assistant',
+        content: "Hello! I'm your AI assistant. I can help you with questions, analyze files you upload, or just chat. How can I help you today?",
+        timestamp: new Date()
+      }];
+      renderMessages();
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    function formatTime(date) {
+      return new Date(date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    function getFileIcon(type) {
+      if (type.startsWith('image/')) {
+        return '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>';
+      }
+      return '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>';
+    }
+
+    function renderMessages() {
+      const container = document.getElementById('chat-messages');
+      container.innerHTML = messages.map(msg => {
+        const isUser = msg.role === 'user';
+        let filesHtml = '';
+        
+        if (msg.files && msg.files.length > 0) {
+          filesHtml = `<div class="flex flex-wrap gap-2 mb-2 ${isUser ? 'justify-end' : ''}">
+            ${msg.files.map(f => `
+              <div class="inline-flex items-center gap-2 px-3 py-2 bg-slate-100 border border-slate-200 rounded-lg text-sm">
+                <span class="text-slate-500">${getFileIcon(f.type)}</span>
+                <span class="text-slate-700">${f.name}</span>
+                <span class="text-slate-400 text-xs">${formatFileSize(f.size)}</span>
+              </div>
+            `).join('')}
+          </div>`;
+        }
+
+        return `
+          <div class="flex items-start gap-3 ${isUser ? 'flex-row-reverse' : ''}">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${isUser ? 'bg-slate-700' : 'bg-gradient-to-br from-violet-500 to-purple-600'}">
+              ${isUser 
+                ? '<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>'
+                : '<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'
+              }
+            </div>
+            <div class="max-w-[80%] ${isUser ? 'text-right' : ''}">
+              ${filesHtml}
+              <div class="px-4 py-3 shadow-sm ${isUser ? 'bg-slate-700 text-white rounded-2xl rounded-tr-md' : 'bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-tl-md'}">
+                <p class="whitespace-pre-wrap text-sm leading-relaxed">${msg.content}</p>
+              </div>
+              <p class="text-xs text-slate-400 mt-1 ${isUser ? 'text-right' : ''}">${formatTime(msg.timestamp)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderFilePreview() {
+      const container = document.getElementById('file-preview');
+      container.innerHTML = selectedFiles.map((file, index) => `
+        <div class="inline-flex items-center gap-2 px-3 py-2 bg-violet-50 border border-violet-200 rounded-lg group">
+          <span class="text-violet-600">${getFileIcon(file.type)}</span>
+          <div class="flex flex-col">
+            <span class="text-sm text-slate-700 max-w-[150px] truncate">${file.name}</span>
+            <span class="text-xs text-slate-400">${formatFileSize(file.size)}</span>
+          </div>
+          <button onclick="removeFile(${index})" class="p-1 hover:bg-violet-100 rounded transition-colors">
+            <svg class="w-4 h-4 text-slate-400 hover:text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      `).join('');
+      updateSendButton();
+    }
+
+    function removeFile(index) {
+      selectedFiles.splice(index, 1);
+      renderFilePreview();
+    }
+
+    function handleFileSelect(e) {
+      const files = Array.from(e.target.files);
+      selectedFiles = [...selectedFiles, ...files];
+      renderFilePreview();
+      e.target.value = '';
+    }
+
+    function updateSendButton() {
+      const input = document.getElementById('message-input');
+      const btn = document.getElementById('send-btn');
+      btn.disabled = !input.value.trim() && selectedFiles.length === 0;
+    }
+
+    function generateAIResponse(userMessage, files) {
+      if (files && files.length > 0) {
+        return `I've received your file(s): ${files.map(f => f.name).join(', ')}. I've analyzed the content and here's what I found:\n\nThe file appears to contain relevant information that I can help you with. What specific questions do you have about it?`;
+      }
+      
+      const responses = [
+        `That's an interesting question about "${userMessage.slice(0, 30)}...". Let me think about this.\n\nBased on my understanding, I'd suggest approaching this step by step. Would you like me to elaborate on any specific aspect?`,
+        `Great question! Here's my take on that:\n\n${userMessage.includes("?") ? "The answer depends on several factors, but generally speaking, " : "I understand what you're looking for. "}I can provide more details if you'd like to explore this topic further.`,
+        `I'm happy to help with that! Here are some thoughts:\n\n1. Consider the context carefully\n2. Break down the problem into smaller parts\n3. Look for patterns or connections\n\nWould you like me to dive deeper into any of these points?`
+      ];
+      
+      return responses[Math.floor(Math.random() * responses.length)];
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('message-input');
+      const content = input.value.trim();
+      
+      if (!content && selectedFiles.length === 0) return;
+
+      const userMessage = {
+        id: messageIdCounter++,
+        role: 'user',
+        content: content,
+        timestamp: new Date(),
+        files: selectedFiles.length > 0 ? selectedFiles.map(f => ({ name: f.name, type: f.type, size: f.size })) : undefined
+      };
+      
+      messages.push(userMessage);
+      renderMessages();
+      
+      input.value = '';
+      selectedFiles = [];
+      renderFilePreview();
+      updateSendButton();
+
+      // Show typing indicator
+      document.getElementById('typing-indicator').classList.remove('hidden');
+      document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+
+      // Simulate AI response
+      setTimeout(() => {
+        document.getElementById('typing-indicator').classList.add('hidden');
+        const aiResponse = {
+          id: messageIdCounter++,
+          role: 'assistant',
+          content: generateAIResponse(content, userMessage.files),
+          timestamp: new Date()
+        };
+        messages.push(aiResponse);
+        renderMessages();
+      }, 1000 + Math.random() * 1000);
+    }
+
+    function handleKeyDown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        document.querySelector('form').dispatchEvent(new Event('submit'));
+      }
+    }
+
+    function clearChat() {
+      messages = [{
+        id: messageIdCounter++,
+        role: 'assistant',
+        content: "Chat cleared! How can I help you today?",
+        timestamp: new Date()
+      }];
+      selectedFiles = [];
+      renderMessages();
+      renderFilePreview();
+    }
+
+    // Event listeners
+    document.getElementById('message-input').addEventListener('input', updateSendButton);
+
+    // Initialize
+    init();
+  </script>
+</body>
+</html>
